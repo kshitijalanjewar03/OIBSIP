@@ -4,7 +4,7 @@
 Exploratory data analysis of a retail sales dataset, done as Task 1 of the Oasis Infobyte Data Analytics internship (Level 1).
 
 ## Dataset
-Retail Sales Dataset from Kaggle. It has [number of rows] transactions from 1 January 2023 to 1 January 2024, with columns for date, customer ID, gender, age, product category, quantity, price per unit and total amount.
+Retail Sales Dataset from Kaggle. It has  transactions from 1 January 2023 to 1 January 2024, with columns for date, customer ID, gender, age, product category, quantity, price per unit and total amount.
 
 ## What I did
 - Checked shape, data types, null values and duplicates
