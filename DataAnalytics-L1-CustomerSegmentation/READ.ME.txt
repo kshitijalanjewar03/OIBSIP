@@ -1,0 +1,72 @@
+# Customer Segmentation Analysis
+
+Segmenting online retail customers into groups using RFM analysis and K-Means clustering. This is Task 2 of the Data Analytics internship at Oasis Infobyte (Level 1).
+
+## Objective
+Group customers by how they buy, so that a business can plan a different marketing action for each group.
+
+## Dataset
+Online Retail dataset by Daqing Chen (London South Bank University), from the UCI Machine Learning Repository.
+
+- Link: https://archive.ics.uci.edu/dataset/352/online+retail
+- DOI: https://doi.org/10.24432/C5BW33
+- License: CC BY 4.0
+- Period: 1 December 2010 to 9 December 2011
+- Content: transactions of a UK-based online retail company (541,909 rows, 8 columns)
+
+The notebook loads the data directly from the UCI link, so the data file is not included in this folder.
+
+## What I did
+1. Checked the structure of the data. CustomerID had 135,080 missing values and Description had 1,454. There were 5,268 duplicate rows.
+2. Cleaned the data. I removed rows without a CustomerID, duplicate rows, cancelled orders (InvoiceNo starting with "C") and rows with zero or negative quantity or price. The data went from 541,909 rows to 392,692 rows, covering 4,338 customers.
+3. Calculated descriptive statistics (amounts are in pounds):
+   - Average purchase value per order: 479.56
+   - Average purchase frequency: 4.27 orders per customer
+   - Average customer lifetime value (total spend per customer in this period): 2,048.69
+4. Built RFM features for every customer:
+   - Recency: days since the last purchase
+   - Frequency: number of orders
+   - Monetary: total money spent
+5. Applied a log transform and StandardScaler so that all three features are on the same scale.
+6. Used the Elbow Method to choose the number of clusters. The curve bends around K = 3 to 4, and I chose K = 4 because it gives a more useful split of the customers.
+7. Ran K-Means clustering and visualised the clusters with scatter plots.
+8. Profiled each cluster and wrote a marketing action for it.
+
+## Results
+| Cluster | Customers | Avg Recency (days) | Avg Frequency (orders) | Avg Monetary | Segment name |
+|---|---|---|---|---|---|
+| 0 | 713 | 12.2 | 13.8 | 8,088.0 | Best customers |
+| 1 | 1,622 | 181.5 | 1.3 | 341.0 | Lost customers |
+| 2 | 837 | 17.7 | 2.2 | 557.3 | New customers |
+| 3 | 1,166 | 71.6 | 4.1 | 1,801.8 | Regular customers |
+
+Key findings:
+- Best customers are only about 16% of all customers, but they bring about 65% of the total spend (estimated as customers x average spend).
+- Lost customers are the biggest group (about 37%). They ordered about once and have not returned for around six months.
+- New customers bought recently but only about twice and with small spend, so they can still grow.
+- Regular customers spend a decent amount, but their last purchase was about 72 days ago, so they are slowly drifting away.
+
+## Marketing recommendations
+- **Best customers:** Give loyalty rewards, early access to new products and a thank-you offer. Protecting this small group protects most of the revenue.
+- **Lost customers:** Send a "we miss you" email with a discount to win them back. Keep the cost low, because their past spend was small.
+- **New customers:** Offer a discount on the second purchase and send product suggestions, to turn first-time buyers into repeat buyers.
+- **Regular customers:** Send reminders and bundle offers before they become inactive, and invite them to a loyalty programme to move them toward the best-customer group.
+
+## Screenshots
+Charts from the notebook are in the `screenshots` folder: Elbow Method, cluster scatter plots and customers per cluster.
+
+## Limitations
+- The data covers only about one year, so long-term behaviour cannot be studied.
+- Rows without a CustomerID were removed, so those customers are not part of the segments.
+- "Customer lifetime value" here is simply total spend in this period, not a predicted value.
+- K-Means depends on the chosen number of clusters. K = 3 would give different groups, and the cluster numbers can change if the notebook is run again in another environment.
+
+## Tools
+Python, pandas, numpy, scikit-learn, matplotlib, seaborn, Google Colab
+
+## How to run
+1. Open `customer_segmentation.ipynb` in Google Colab or Jupyter Notebook.
+2. Run all cells in order. The dataset is downloaded automatically from the UCI link.
+
+## Credit
+Dataset: Chen, D. (2015). Online Retail [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33
