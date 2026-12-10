@@ -1,0 +1,163 @@
+# Cafe Sales Data Cleaning and Preprocessing
+
+##  Project Overview
+
+This project focuses on cleaning and preprocessing a dirty cafe sales dataset using Python. The dataset contains 10,000 transaction records with missing values, inconsistent entries, incorrect data types, and invalid placeholder values.
+
+The main objective is to transform raw sales data into a clean, structured, and analysis-ready dataset.
+
+##  Objectives
+
+- Identify and handle missing values.
+- Replace invalid entries such as `ERROR` and `UNKNOWN`.
+- Convert columns into appropriate data types.
+- Check and remove duplicate records.
+- Handle missing numerical and categorical values.
+- Detect outliers using the IQR method.
+- Validate sales calculations.
+- Export the cleaned dataset into a CSV file.
+
+# Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Jupyter Notebook / Google Colab
+
+## Dataset Description
+
+The dataset contains cafe transaction information with the following columns:
+
+| Column | Description |
+|---|---|
+| transaction_id | Unique transaction identifier |
+| item | Cafe product name |
+| quantity | Number of items purchased |
+| price_per_unit | Price of one item |
+| total_spent | Total transaction amount |
+| payment_method | Payment method used |
+| location | In-store or takeaway |
+| transaction_date | Date of transaction |
+
+## ⚙️ Data Cleaning Process
+
+### 1. Data Loading and Inspection
+- Imported the dataset using Pandas.
+- Standardized column names.
+- Checked dataset shape, data types, missing values, and duplicates.
+
+### 2. Handling Invalid Values
+- Replaced `ERROR` and `UNKNOWN` entries with NaN.
+- Converted numerical columns using `pd.to_numeric()`.
+- Converted transaction dates using `pd.to_datetime()`.
+
+### 3. Removing Duplicates
+- Checked for duplicate rows.
+- Checked repeated transaction IDs.
+- No duplicate rows or repeated transaction IDs were found.
+
+### 4. Handling Missing Values
+- Filled missing total amounts using quantity × price per unit.
+- Calculated missing quantities and prices where possible.
+- Inferred missing item names using consistent price-to-item mappings.
+- Replaced remaining missing categorical values with `Unknown`.
+- Removed rows with missing transaction dates or essential numerical values.
+
+### 5. Outlier Detection
+- Used the Interquartile Range (IQR) method.
+- Visualized numerical columns using boxplots.
+- Identified potential outliers in total spending.
+
+### 6. Data Type Correction
+- Converted quantity to integer.
+- Converted price per unit and total spent to float.
+- Converted transaction IDs and categorical columns to string.
+- Converted transaction dates to datetime.
+
+### 7. Data Validation
+- Verified that total spending equals quantity multiplied by price per unit.
+- Checked missing values and invalid placeholders after cleaning.
+
+## 📊 Before vs After Cleaning
+
+| Metric | Before | After |
+|---|---:|---:|
+| Total Rows | 10,000 | 9,485 |
+| Missing Values | 6,826 | 0 |
+| ERROR / UNKNOWN Placeholders | 3,256 | 0 |
+| Duplicate Rows | 0 | 0 |
+| Correct Data Types | 4/8 | 8/8 |
+
+## 📈 Results
+
+- Successfully cleaned and processed the cafe sales dataset.
+- Removed 515 incomplete records.
+- Handled all missing values.
+- Eliminated invalid placeholder entries.
+- Corrected all 8 column data types.
+- Validated the relationship between quantity, price, and total spending.
+- Generated a cleaned CSV dataset.
+
+**Note:** Outliers were identified and visualized but were not removed from the dataset.
+
+## 📁 Project Structure
+
+```text
+Cafe-Sales-Data-Cleaning/
+│
+├── cleaning_data.ipynb
+├── dirty_cafe_sales.csv
+├── cleaned_cafe_sales.csv
+└── README.md
+```
+
+## 🚀 How to Run the Project
+
+1. Clone this repository:
+
+```bash
+git clone https://github.com/your-username/Cafe-Sales-Data-Cleaning.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd Cafe-Sales-Data-Cleaning
+```
+
+3. Install the required libraries:
+
+```bash
+pip install pandas numpy matplotlib seaborn jupyter
+```
+
+4. Open the Jupyter Notebook:
+
+```bash
+jupyter notebook cleaning_data.ipynb
+```
+
+5. Run all cells to perform data cleaning and generate the cleaned CSV file.
+## Key Learnings
+
+- Practical experience with Pandas and NumPy.
+- Understanding missing data handling techniques.
+- Data type conversion and validation.
+- Duplicate checking and data consistency.
+- Outlier detection using the IQR method.
+- Data visualization using Matplotlib and Seaborn.
+- Exporting cleaned datasets for further analysis.
+
+## Author
+
+**Kshitija Lanjewar**
+
+B.Tech – Computer Science and Engineering (IoT)
+
+GitHub: (github.com/kshitijalanjewar03)
+
+---
+
+⭐ If you find this project useful, feel free to star the repository!
